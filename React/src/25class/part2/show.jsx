@@ -14,11 +14,16 @@ const Show = () => {
         });
     }, []);
 
-    const handleDel = (id) => {
+    const handleDel = (id,i) => {
         console.log("del related logic", id);
         axios.delete("https://6b0959de6a4ecd58b007436f.mockapi.io/users/" + id).then(response => {
             console.log(response.data);
             console.log("data has been deleted from MOck API");
+            const rcds=[...users];
+            rcds.splice(i,1);
+            setUsers(rcds);
+            console.log("data has been deleted from array as well");
+            
 
 
         }).catch(error => {
@@ -42,7 +47,7 @@ const Show = () => {
                             <p>name : {user.name}</p>
                             <p>age : {user.age}</p>
                             <p>email : {user.email}</p>
-                            <button onClick={() => handleDel(user.id)}>X</button>
+                            <button onClick={() => handleDel(user.id,i)}>X</button>
                         </div>
                     )
                 })

@@ -36,7 +36,22 @@ const root = ReactDom.createRoot(document.getElementById("root"));
 // import { App } from "./DIY practise/useEffect/app";
 //  import { App } from "./14class/app";
 //  import { App } from "./14class/14B/app";
- import { App } from "./15class/app";
+//  import { App } from "./29class/app";
+
+// ==================redux part start==================
+import { App } from "./30class/app";
+import { configureStore } from "@reduxjs/toolkit";
+import {Provider} from 'react-redux';
+import demoReducer from "./30class/demoSlice";
+const store=configureStore({
+    reducer:{
+        abc:demoReducer
+    }
+});
+root.render(<Provider store={store}><App/></Provider>)
+
+// ==================redux part start==================
+
 //  import { App } from "./16class/app";
 
 /*const Student = () => {
@@ -84,4 +99,4 @@ root.render(element)
 // root.render(<Diy11 />)
 // root.render(<Diy12 />)
 // root.render(<Diy14 />)
-root.render(<App />)
+// root.render(<App />)

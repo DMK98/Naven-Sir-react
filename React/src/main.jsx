@@ -38,20 +38,34 @@ const root = ReactDom.createRoot(document.getElementById("root"));
 //  import { App } from "./14class/14B/app";
 //  import { App } from "./29class/app";
 
-// ==================redux part start==================
-import { App } from "./30class/app";
+// ==================redux part1 start==================
+// import { App } from "./30class/app";
+// import { configureStore } from "@reduxjs/toolkit";
+// import {Provider} from 'react-redux';
+// import demoReducer from "./30class/demoSlice";
+// const store=configureStore({
+//     reducer:{
+//         abc:demoReducer
+//     }
+// });
+// root.render(<Provider store={store}><App/></Provider>)
+
+// ==================redux part1 start==================
+// ==================redux part2 start==================
+import { App } from "./31class/app";
 import { configureStore } from "@reduxjs/toolkit";
 import {Provider} from 'react-redux';
-import demoReducer from "./30class/demoSlice";
+import demoReducer from "./31class/demoSlice";
+import userReducer from './31class/userSlice';
 const store=configureStore({
     reducer:{
-        abc:demoReducer
+        abc:demoReducer,
+        xyz:userReducer
     }
 });
 root.render(<Provider store={store}><App/></Provider>)
 
-// ==================redux part start==================
-
+// ==================redux part2 start==================
 //  import { App } from "./16class/app";
 
 /*const Student = () => {

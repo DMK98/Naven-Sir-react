@@ -1,8 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
-
 const initialState={
-    count:0,
-   
+    count:0,  
 };
 const demoSlice=createSlice({
     name:"fordemo",
@@ -13,9 +11,14 @@ const demoSlice=createSlice({
         },
         dec:(state)=>{
             state.count=state.count-1;
+        },
+        incByVal:(state,action)=>{
+            // console.log(action.payload);
+            state.count=state.count+action.payload;
+            
         }
     }
 });
 
-export const{inc,dec}=demoSlice.actions;
+export const{inc,dec,incByVal}=demoSlice.actions;
 export default demoSlice.reducer;

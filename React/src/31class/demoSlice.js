@@ -20,5 +20,5 @@ const demoSlice=createSlice({
     }
 });
 
-// export const{inc,dec,incByVal}=demoSlice.actions;
+export const{inc,dec,incByVal}=demoSlice.actions;
 export default demoSlice.reducer;

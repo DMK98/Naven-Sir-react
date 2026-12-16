@@ -52,20 +52,35 @@ const root = ReactDom.createRoot(document.getElementById("root"));
 
 // ==================redux part1 start==================
 // ==================redux part2 start==================
-import { App } from "./31class/app";
+// import { App } from "./32class/app";
+// import { configureStore } from "@reduxjs/toolkit";
+// import {Provider} from 'react-redux';
+// import demoReducer from "./32class/demoSlice";
+// import userReducer from './32class/userSlice';
+// const store=configureStore({
+//     reducer:{
+//         abc:demoReducer,
+//         xyz:userReducer
+//     }
+// });
+// root.render(<Provider store={store}><App/></Provider>)
+
+// ==================redux part2 end ==================
+// ==================class 32 start==================
+import { App } from "./32class/app";
+import ReactDOM from "react-dom/client"
 import { configureStore } from "@reduxjs/toolkit";
-import {Provider} from 'react-redux';
-import demoReducer from "./31class/demoSlice";
-import userReducer from './31class/userSlice';
-const store=configureStore({
-    reducer:{
-        abc:demoReducer,
-        xyz:userReducer
+import { Provider } from 'react-redux';
+// import demoReducer from "./32class/demoSlice";
+import productsReducer from './32class/productsSlice';
+const store = configureStore({
+    reducer: {
+        abc: productsReducer
     }
 });
-root.render(<Provider store={store}><App/></Provider>)
+root.render(<Provider store={store}><App /></Provider>)
 
-// ==================redux part2 start==================
+// ================== class 32 end ==================
 //  import { App } from "./16class/app";
 
 /*const Student = () => {
@@ -81,7 +96,7 @@ root.render(<Provider store={store}><App/></Provider>)
 // root.render(<Student/>)
 // root.render(<Stu/>)
 // const name = "kunal"
-// const element = <div>some text goes here Name is :{name} 
+// const element = <div>some text goes here Name is :{name}
 
 /*const add=(fn,sn)=>{
         return fn+sn;

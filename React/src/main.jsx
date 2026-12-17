@@ -71,11 +71,12 @@ import { App } from "./32class/app";
 import ReactDOM from "react-dom/client"
 import { configureStore } from "@reduxjs/toolkit";
 import { Provider } from 'react-redux';
-// import demoReducer from "./32class/demoSlice";
 import productsReducer from './32class/productsSlice';
+import cartReducer from "./32class/cartSlice"
 const store = configureStore({
     reducer: {
-        abc: productsReducer
+        abc: productsReducer,
+        xyz:cartReducer
     }
 });
 root.render(<Provider store={store}><App /></Provider>)
